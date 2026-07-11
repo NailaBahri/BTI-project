@@ -19,26 +19,31 @@
     <style>
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #f8fafc;
+            background-color: #fcf7f2;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(127, 29, 29, 0.08) 0 1.5px, transparent 2px),
+                radial-gradient(circle at 80% 80%, rgba(127, 29, 29, 0.06) 0 1.5px, transparent 2px),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='none'/%3E%3Ccircle cx='35' cy='35' r='12' fill='%237f1d1d' fill-opacity='0.06'/%3E%3Ccircle cx='105' cy='35' r='12' fill='%237f1d1d' fill-opacity='0.06'/%3E%3Ccircle cx='35' cy='105' r='12' fill='%237f1d1d' fill-opacity='0.06'/%3E%3Ccircle cx='105' cy='105' r='12' fill='%237f1d1d' fill-opacity='0.06'/%3E%3Ccircle cx='70' cy='70' r='18' fill='%237f1d1d' fill-opacity='0.05'/%3E%3Cpath d='M35 35h70v70H35z' fill='none' stroke='%237f1d1d' stroke-opacity='0.04' stroke-width='2'/%3E%3C/svg%3E");
+            background-size: 24px 24px, 24px 24px, 140px 140px;
+            background-repeat: repeat;
         }
-        /* Motif Batik Kawung */
         .batik-bg {
-            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0C17.9 0 0 17.9 0 40s17.9 40 40 40 40-17.9 40-40S62.1 0 40 0zm0 76C20.1 76 4 59.9 4 40S20.1 4 40 4s36 16.1 36 36-16.1 36-36 36zm0-70C21.2 6 6 21.2 6 40s15.2 34 34 34 34-15.2 34-34S58.8 6 40 6zm0 64C23.4 70 10 56.6 10 40S23.4 10 40 10s30 13.4 30 30-13.4 30-30 30zm0-58c-15.4 0-28 12.6-28 28s12.6 28 28 28 28-12.6 28-28-12.6-28-28-28zm0 52c-13.2 0-24-10.8-24-24s10.8-24 24-24 24 10.8 24 24-10.8 24-24 24zm0-46c-12.1 0-22 9.9-22 22s9.9 22 22 22 22-9.9 22-22-9.9-22-22-22zm0 40c-9.9 0-18-8.1-18-18s8.1-18 18-18 18 8.1 18 18-8.1 18-18 18z' fill='%23e2e8f0' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0C17.9 0 0 17.9 0 40s17.9 40 40 40 40-17.9 40-40S62.1 0 40 0zm0 76C20.1 76 4 59.9 4 40S20.1 4 40 4s36 16.1 36 36-16.1 36-36 36zm0-70C21.2 6 6 21.2 6 40s15.2 34 34 34 34-15.2 34-34S58.8 6 40 6zm0 64C23.4 70 10 56.6 10 40S23.4 10 40 10s30 13.4 30 30-13.4 30-30 30zm0-58c-15.4 0-28 12.6-28 28s12.6 28 28 28 28-12.6 28-28-12.6-28-28-28zm0 52c-13.2 0-24-10.8-24-24s10.8-24 24-24 24 10.8 24 24-10.8 24-24 24zm0-46c-12.1 0-22 9.9-22 22s9.9 22 22 22 22-9.9 22-22-9.9-22-22-22zm0 40c-9.9 0-18-8.1-18-18s8.1-18 18-18 18 8.1 18 18-8.1 18-18 18z' fill='%23f3e6e0' fill-opacity='0.45' fill-rule='evenodd'/%3E%3C/svg%3E");
         }
         .aksara-font {
             font-family: 'Noto Sans Javanese', sans-serif;
             line-height: 1.2;
         }
         .nav-active {
-            border-bottom: 3px solid #7f1d1d;
-            color: #7f1d1d;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
             font-weight: 600;
         }
         .tab-active {
-            background-color: #eff6ff;
-            color: #651111;
+            background-color: #f7e8e8;
+            color: #7f1d1d;
             font-weight: 600;
-            border-color: #febfbf;
+            border-color: #d8b4b4;
         }
         /* Crop image to show only Sikap Siap pose from the sprite */
         .maskot-crop {
@@ -69,25 +74,27 @@
 <body class="min-h-screen text-gray-800 flex flex-col">
 
     <!-- Navigasi Utama -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
+    <header class="bg-[#7f1d1d] shadow-md sticky top-0 z-50 border-b border-[#a93d3d]">
         <div class="max-w-5xl mx-auto px-4">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-4">
-                <div class="flex items-center gap-2 mb-4 sm:mb-0 cursor-pointer" onclick="switchView('landing')">
+            <div class="flex flex-col sm:flex-row justify-between items-center py-4 gap-3">
+                <div class="flex items-center gap-2 mb-2 sm:mb-0 cursor-pointer" onclick="switchView('landing')">
                     <span class="text-3xl">✨</span>
-                    <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-600">
+                    <h1 class="text-2xl font-bold text-white">
                         Aksaraku
                     </h1>
                 </div>
-                <nav id="main-nav" class="hidden sm:flex space-x-1 sm:space-x-4 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
-                    <button onclick="switchView('materi')" id="nav-materi" class="px-4 py-2 text-gray-600 hover:text-blue-600 transition whitespace-nowrap">
-                        📖 Materi Dasar
-                    </button>
-                    <button onclick="switchView('ai')" id="nav-ai" class="px-4 py-2 text-gray-600 hover:text-blue-600 transition whitespace-nowrap">
-                        🤖 AI Deteksi
-                    </button>
-                    <button onclick="switchView('game')" id="nav-game" class="px-4 py-2 text-gray-600 hover:text-blue-600 transition whitespace-nowrap">
-                        🎮 Game Kuis
-                    </button>
+                <nav id="main-nav" class="flex overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+                    <div class="inline-flex items-center gap-1 rounded-full bg-[#7f1d1d] px-2 py-2 shadow-sm border border-white/20">
+                        <button onclick="switchView('materi')" id="nav-materi" class="rounded-full px-4 py-2 text-white hover:bg-white/15 transition whitespace-nowrap">
+                            📖 Materi Dasar
+                        </button>
+                        <button onclick="switchView('ai')" id="nav-ai" class="rounded-full px-4 py-2 text-white hover:bg-white/15 transition whitespace-nowrap">
+                            🤖 AI Deteksi
+                        </button>
+                        <button onclick="switchView('game')" id="nav-game" class="rounded-full px-4 py-2 text-white hover:bg-white/15 transition whitespace-nowrap">
+                            🎮 Game Kuis
+                        </button>
+                    </div>
                 </nav>
             </div>
         </div>
@@ -104,12 +111,12 @@
                 <div class="z-10 md:w-3/5 text-center md:text-left mb-8 md:mb-0">
                     <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
                         Lestarikan Budaya,<br>
-                        <span class="text-indigo-600">Kenali Aksara Jawa</span>
+                        <span class="text-[#7f1d1d]">Kenali Aksara Jawa</span>
                     </h2>
                     <p class="text-lg text-gray-700 mb-8 max-w-lg mx-auto md:mx-0 font-medium">
                         Belajar membaca dan menulis Hanacaraka lebih asyik dan interaktif dengan bantuan teknologi AI (Kecerdasan Buatan).
                     </p>
-                    <button onclick="switchView('materi')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:-translate-y-1">
+                    <button onclick="switchView('materi')" class="bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all duration-200 transform hover:-translate-y-1 active:scale-95">
                         Mulai Belajar Sekarang ➔
                     </button>
                 </div>
@@ -127,19 +134,19 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div onclick="switchView('materi')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-indigo-300 transition cursor-pointer group flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">📖</div>
-                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">Materi Dasar</h4>
+                <div onclick="switchView('materi')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#d8b4b4] transition cursor-pointer group flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-[#f7e8e8] text-[#7f1d1d] rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">📖</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-[#7f1d1d] transition-colors">Materi Dasar</h4>
                     <p class="text-gray-500 text-sm">Pelajari bentuk dan pelafalan 20 aksara dasar (nglegena) Hanacaraka.</p>
                 </div>
-                <div onclick="switchView('ai')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-indigo-300 transition cursor-pointer group flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🤖</div>
-                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">Deteksi Cerdas (AI)</h4>
+                <div onclick="switchView('ai')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#d8b4b4] transition cursor-pointer group flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-[#f7e8e8] text-[#9b2c2c] rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🤖</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-[#7f1d1d] transition-colors">Deteksi Cerdas (AI)</h4>
                     <p class="text-gray-500 text-sm">Gunakan kamera, gambar manual, atau unggah foto untuk menebak aksara dengan AI.</p>
                 </div>
-                <div onclick="switchView('game')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-indigo-300 transition cursor-pointer group flex flex-col items-center text-center">
-                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🎮</div>
-                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-indigo-600 transition-colors">Game Kuis</h4>
+                <div onclick="switchView('game')" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-xl hover:border-[#d8b4b4] transition cursor-pointer group flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-[#fdf3e7] text-[#a64b4b] rounded-full flex items-center justify-center text-3xl mb-4 group-hover:scale-110 transition-transform">🎮</div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-2 group-hover:text-[#7f1d1d] transition-colors">Game Kuis</h4>
                     <p class="text-gray-500 text-sm">Uji pemahamanmu dengan menebak aksara Jawa secara acak dan dapatkan skor terbaik.</p>
                 </div>
             </div>
@@ -169,8 +176,8 @@
             </div>
 
             <!-- Status Box AI -->
-            <div id="ai-status" class="bg-blue-50 border border-blue-200 text-blue-700 px-4 py-3 rounded-xl mb-6 text-center text-sm flex items-center justify-center gap-2">
-                <span class="animate-spin text-lg">⏳</span> Memuat Model AI dari Teachable Machine...
+            <div id="ai-status" class="bg-[#f7e8e8] border border-[#e2c1c1] text-[#7f1d1d] px-4 py-3 rounded-xl mb-6 text-center text-sm flex items-center justify-center gap-2">
+                <span class="animate-spin text-lg">⏳</span> Memuat model AI...
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-8">
@@ -194,7 +201,7 @@
                                 <canvas id="drawing-canvas" width="280" height="280" class="bg-white border shadow-sm rounded-xl cursor-crosshair touch-none"></canvas>
                                 <div class="flex gap-2 mt-4">
                                     <button onclick="clearCanvas()" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-lg transition font-medium">Hapus</button>
-                                    <button onclick="predictCanvas()" id="btn-predict-draw" disabled class="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-lg transition font-medium shadow-sm">Prediksi AI ➔</button>
+                                    <button onclick="predictCanvas()" id="btn-predict-draw" disabled class="px-4 py-2 bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] disabled:bg-gray-400 text-white rounded-lg transition-all duration-200 font-medium shadow-sm active:scale-95">Prediksi AI ➔</button>
                                 </div>
                             </div>
 
@@ -203,20 +210,28 @@
                                 <div id="webcam-container" class="mb-4 bg-black rounded-xl overflow-hidden shadow-inner flex items-center justify-center w-[250px] h-[250px]">
                                     <span class="text-white text-sm">Kamera nonaktif</span>
                                 </div>
-                                <button onclick="toggleWebcam()" id="btn-webcam-toggle" disabled class="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white py-2 px-6 rounded-full font-medium transition shadow-md">
-                                    Mulai Kamera
-                                </button>
+                                <div class="flex gap-2 flex-wrap justify-center">
+                                    <button onclick="toggleWebcam()" id="btn-webcam-toggle" disabled class="bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] disabled:bg-gray-400 text-white py-2 px-6 rounded-full font-medium transition-all duration-200 shadow-md active:scale-95">
+                                        Mulai Kamera
+                                    </button>
+                                    <button onclick="predictWebcam()" id="btn-predict-webcam" disabled class="bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] disabled:bg-gray-400 text-white py-2 px-6 rounded-full font-medium transition-all duration-200 shadow-md active:scale-95">
+                                        Prediksi AI
+                                    </button>
+                                </div>
                             </div>
 
                             <!-- MODE: UPLOAD -->
                             <div id="ai-mode-upload" class="hidden w-full flex flex-col items-center">
-                                <label class="cursor-pointer flex flex-col items-center p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:border-blue-400 transition w-full max-w-xs text-center">
+                                <label class="cursor-pointer flex flex-col items-center p-8 bg-white border border-gray-200 rounded-xl shadow-sm hover:border-[#c08484] transition w-full max-w-xs text-center">
                                     <span class="text-4xl mb-2">📁</span>
-                                    <span class="text-blue-600 font-medium">Pilih Foto Aksara</span>
+                                    <span class="text-[#7f1d1d] font-medium">Pilih Foto Aksara</span>
                                     <span class="text-xs text-gray-500 mt-1">PNG, JPG</span>
                                     <input type="file" id="image-upload" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
                                 </label>
                                 <img id="image-preview" class="max-h-64 mt-4 rounded-xl hidden shadow-md border">
+                                <button onclick="predictUploadedImage()" id="btn-predict-upload" disabled class="mt-4 bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] disabled:bg-gray-400 text-white py-2 px-6 rounded-full font-medium transition-all duration-200 shadow-md active:scale-95">
+                                    Prediksi AI
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -248,7 +263,7 @@
                     </div>
                     <div class="text-right">
                         <div class="text-gray-500 text-sm font-medium mb-1" id="game-progress">Soal 1/10</div>
-                        <div class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-bold">
+                        <div class="bg-[#f7e8e8] text-[#7f1d1d] px-4 py-2 rounded-lg font-bold">
                             Skor: <span id="game-score">0</span>
                         </div>
                     </div>
@@ -260,8 +275,8 @@
                     <div id="game-play-area">
                         <!-- Area Soal -->
                         <div class="mb-8">
-                            <div class="w-32 h-32 mx-auto bg-indigo-50 rounded-2xl border-2 border-indigo-100 flex items-center justify-center mb-4 shadow-inner">
-                                <span id="game-question" class="aksara-font text-6xl text-indigo-900">ꦲ</span>
+                            <div class="w-32 h-32 mx-auto bg-[#f7e8e8] rounded-2xl border-2 border-[#e2c1c1] flex items-center justify-center mb-4 shadow-inner">
+                                <span id="game-question" class="aksara-font text-6xl text-[#7f1d1d]">ꦲ</span>
                             </div>
                             <p id="game-feedback" class="h-6 font-medium text-lg"></p>
                         </div>
@@ -273,7 +288,7 @@
 
                         <!-- Tombol Lanjut -->
                         <div class="mt-8">
-                            <button onclick="nextGameQuestion()" id="btn-next-question" class="hidden w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-md">
+                            <button onclick="nextGameQuestion()" id="btn-next-question" class="hidden w-full bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-md active:scale-[0.98]">
                                 Lanjut ke Soal Berikutnya ➔
                             </button>
                         </div>
@@ -285,15 +300,15 @@
                         <h3 class="text-2xl font-bold text-gray-800 mb-2">Permainan Selesai!</h3>
                         <p class="text-gray-600 mb-8">Kamu telah menyelesaikan 10 soal kuis.</p>
                         
-                        <div class="bg-indigo-50 border-2 border-indigo-100 rounded-2xl p-6 w-full max-w-sm mb-8 shadow-inner">
-                            <p class="text-sm text-indigo-600 font-semibold mb-1 uppercase tracking-wider">Skor Akhir</p>
-                            <div class="text-5xl font-black text-indigo-800 mb-4">
+                        <div class="bg-[#f7e8e8] border-2 border-[#e2c1c1] rounded-2xl p-6 w-full max-w-sm mb-8 shadow-inner">
+                            <p class="text-sm text-[#7f1d1d] font-semibold mb-1 uppercase tracking-wider">Skor Akhir</p>
+                            <div class="text-5xl font-black text-[#7f1d1d] mb-4">
                                 <span id="final-score-text">0</span>
                             </div>
                             <p id="game-eval-text" class="font-medium text-lg text-gray-700"></p>
                         </div>
 
-                        <button onclick="initGame()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg w-full max-w-xs flex items-center justify-center gap-2 mx-auto">
+                        <button onclick="initGame()" class="bg-[#7f1d1d] hover:bg-[#5b1212] active:bg-[#3f0d0d] text-white font-bold py-3 px-8 rounded-xl transition-all duration-200 shadow-lg w-full max-w-xs flex items-center justify-center gap-2 mx-auto active:scale-95">
                             <span>🔄</span> Main Lagi
                         </button>
                     </div>
@@ -307,7 +322,7 @@
         // 🛠️ KONFIGURASI AI
         // ============================================================================
         // Ganti URL ini dengan link model Teachable Machine milikmu!
-        const AI_MODEL_URL = "https://teachablemachine.withgoogle.com/models/vB3CngF79/";
+        const AI_MODEL_URL = "https://teachablemachine.withgoogle.com/models/cLRTkfTaV/";
         
         // Data 20 Aksara Jawa
         const aksaraData = [
@@ -348,13 +363,14 @@
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
 
             // Atur Navigasi (Tampil atau Sembunyi)
+            const mainNav = document.getElementById('main-nav');
+            if (mainNav) {
+                mainNav.classList.remove('hidden');
+                mainNav.classList.add('sm:flex');
+            }
+
             if (viewName !== 'landing') {
                 document.getElementById(`nav-${viewName}`).classList.add('nav-active');
-                document.getElementById('main-nav').classList.remove('hidden');
-                document.getElementById('main-nav').classList.add('sm:flex');
-            } else {
-                document.getElementById('main-nav').classList.add('hidden');
-                document.getElementById('main-nav').classList.remove('sm:flex');
             }
 
             // Lazy loading fitur saat pertama kali dibuka
@@ -414,6 +430,8 @@
 
                 document.getElementById('btn-predict-draw').disabled = false;
                 document.getElementById('btn-webcam-toggle').disabled = false;
+                document.getElementById('btn-predict-webcam').disabled = false;
+                document.getElementById('btn-predict-upload').disabled = false;
                 setupResultBarsUI();
             } catch (error) {
                 let errorMsg = `❌ Gagal memuat AI. Pastikan URL benar.`;
@@ -468,21 +486,30 @@
         }
         function clearCanvas() { initCanvasBg(); resetResultBars(); }
         function predictCanvas() { if(aiModel) executePrediction(canvas); }
+        function predictWebcam() { if(aiModel && isWebcamRunning && aiWebcam) executePrediction(aiWebcam.canvas); }
+        function predictUploadedImage() {
+            const img = document.getElementById('image-preview');
+            if (aiModel && img && !img.classList.contains('hidden') && img.src) {
+                executePrediction(img);
+            }
+        }
 
         // Event Webcam
         async function toggleWebcam() {
             const btn = document.getElementById('btn-webcam-toggle');
+            const predictBtn = document.getElementById('btn-predict-webcam');
             if (isWebcamRunning) {
                 aiWebcam.stop();
                 isWebcamRunning = false;
                 btn.innerText = "Mulai Kamera";
-                btn.classList.replace('bg-red-500', 'bg-blue-600');
+                if (predictBtn) predictBtn.disabled = true;
                 if(webcamAnimationId) cancelAnimationFrame(webcamAnimationId);
                 document.getElementById('webcam-container').innerHTML = '<span class="text-white text-sm">Kamera nonaktif</span>';
                 resetResultBars();
             } else {
                 btn.innerText = "Menyiapkan...";
                 btn.disabled = true;
+                if (predictBtn) predictBtn.disabled = true;
                 aiWebcam = new tmImage.Webcam(250, 250, true);
                 try {
                     await aiWebcam.setup();
@@ -490,7 +517,7 @@
                     isWebcamRunning = true;
                     btn.innerText = "Hentikan Kamera";
                     btn.disabled = false;
-                    btn.classList.replace('bg-blue-600', 'bg-red-500');
+                    if (predictBtn) predictBtn.disabled = false;
                     document.getElementById('webcam-container').innerHTML = '';
                     document.getElementById('webcam-container').appendChild(aiWebcam.canvas);
                     window.requestAnimationFrame(webcamLoop);
@@ -498,6 +525,7 @@
                     document.getElementById('webcam-container').innerHTML = '<span class="text-red-400 text-xs px-2">Izin ditolak/Gunakan Live Server</span>';
                     btn.innerText = "Mulai Kamera";
                     btn.disabled = false;
+                    if (predictBtn) predictBtn.disabled = true;
                 }
             }
         }
@@ -516,8 +544,10 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     const img = document.getElementById('image-preview');
+                    const predictBtn = document.getElementById('btn-predict-upload');
                     img.src = e.target.result;
                     img.classList.remove('hidden');
+                    if (predictBtn) predictBtn.disabled = false;
                     img.onload = () => { if(aiModel) executePrediction(img); }
                 }
                 reader.readAsDataURL(file);
@@ -578,11 +608,16 @@
             gameScore = 0;
             currentQuestionNumber = 0;
             document.getElementById('game-score').innerText = gameScore;
-            
-            // Sembunyikan Game Over, Tampilkan Play Area
             document.getElementById('game-over-popup').classList.add('hidden');
             document.getElementById('game-play-area').classList.remove('hidden');
-            
+            document.getElementById('game-feedback').innerText = '';
+            document.getElementById('game-progress').innerText = `Soal 1/${MAX_QUESTIONS}`;
+
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.classList.add('hidden');
+            nextBtn.innerText = 'Lanjut ke Soal Berikutnya ➔';
+            nextBtn.onclick = () => nextGameQuestion();
+
             nextGameQuestion();
         }
 
@@ -605,12 +640,12 @@
         }
 
         function nextGameQuestion() {
-            currentQuestionNumber++;
-            if (currentQuestionNumber > MAX_QUESTIONS) {
+            if (currentQuestionNumber >= MAX_QUESTIONS) {
                 showGameOverPopup();
                 return;
             }
 
+            currentQuestionNumber += 1;
             document.getElementById('game-progress').innerText = `Soal ${currentQuestionNumber}/${MAX_QUESTIONS}`;
             document.getElementById('btn-next-question').classList.add('hidden');
             document.getElementById('game-feedback').innerText = '';
@@ -627,11 +662,21 @@
 
             allOptions.forEach(opt => {
                 const btn = document.createElement('button');
-                btn.className = "game-option-btn bg-gray-50 border-2 border-gray-200 hover:border-indigo-400 hover:bg-indigo-50 text-gray-700 font-bold py-4 rounded-xl text-xl transition";
+                btn.className = "game-option-btn bg-gray-50 border-2 border-gray-200 hover:border-[#d8b4b4] hover:bg-[#f7e8e8] text-gray-700 font-bold py-4 rounded-xl text-xl transition";
                 btn.innerText = opt.latin;
                 btn.onclick = () => checkGameAnswer(btn, opt.latin);
                 optionsContainer.appendChild(btn);
             });
+
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.innerText = currentQuestionNumber >= MAX_QUESTIONS ? 'Lihat Rekap Nilai ➔' : 'Lanjut ke Soal Berikutnya ➔';
+            nextBtn.onclick = () => {
+                if (currentQuestionNumber >= MAX_QUESTIONS) {
+                    showGameOverPopup();
+                } else {
+                    nextGameQuestion();
+                }
+            };
         }
 
         function checkGameAnswer(selectedButton, selectedLatin) {
@@ -663,18 +708,16 @@
         }
 
         function showGameOverPopup() {
-            // Sembunyikan Play Area secara keseluruhan
             document.getElementById('game-play-area').classList.add('hidden');
             document.getElementById('game-feedback').innerText = '';
-
-            // Tampilkan popup Game Over
             document.getElementById('game-over-popup').classList.remove('hidden');
             document.getElementById('final-score-text').innerText = gameScore;
+            document.getElementById('game-progress').innerText = `Selesai • ${MAX_QUESTIONS}/${MAX_QUESTIONS}`;
             
             const evalText = document.getElementById('game-eval-text');
             if (gameScore === 100) evalText.innerText = "Sempurna! Kamu sudah sangat jago! 🥳";
-            else if (gameScore >= 70) evalText.innerText = "Hebat! Pertahankan nilaimu! 👍";
-            else if (gameScore >= 40) evalText.innerText = "Lumayan, ayo latihan lagi! 💪";
+            else if (gameScore >= 80) evalText.innerText = "Hebat! Pertahankan nilaimu! 👍";
+            else if (gameScore >= 50) evalText.innerText = "Lumayan, ayo latihan lagi! 💪";
             else evalText.innerText = "Jangan menyerah! Baca materinya lagi ya. 📚";
         }
 
@@ -686,20 +729,9 @@
         };
     </script>
      <!-- Footer -->
-    <footer class="text-center py-6 text-gray-500 text-sm border-t mt-auto">
+    <footer class="text-center py-6 text-white text-sm border-t border-[#a93d3d] mt-auto bg-[#7f1d1d]">
         © 2026 Aksaraku. All rights reserved.
     </footer>
 
-    <script>
-        function switchView(view) {
-            ['landing', 'materi', 'ai', 'game'].forEach(v => {
-                document.getElementById('view-' + v).classList.add('hidden');
-                document.getElementById('nav-' + v)?.classList.remove('nav-active');
-            });
-            document.getElementById('view-' + view).classList.remove('hidden');
-            if(view !== 'landing') document.getElementById('nav-' + view)?.classList.add('nav-active');
-        }
-        // [Fungsi-fungsi lainnya seperti initAI, game logic, dll akan ada di sini]
-    </script>
 </body>
 </html>
